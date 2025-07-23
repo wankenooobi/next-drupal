@@ -1,0 +1,6 @@
+name: Next.js tests
+description: Configures testing for Next.js
+type: module
+package: Testing
+dependencies:
+  - next:next

@@ -1,0 +1,62 @@
+---
+title: Configure Revalidate Route
+excerpt: Revalidate routes in Next.js
+weight: 360
+group: On-demand Revalidation
+---
+
+Implement on-demand revalidation using an API route at `/revalidate`.
+
+## Update Environment Variables
+
+First, update `.env.local` to include the revalidate secret you specified.
+
+```txt title=.env.local
+# Required for On-demand Revalidation
+DRUPAL_REVALIDATE_SECRET=secret
+```
+
+## Create the Revalidate Route
+
+Next, create the API route that will be used for on-demand revalidation.
+
+<Callout>
+
+If you're using the Basic Starter, the revalidate route is already created for you. You can skip this step.
+
+</Callout>
+
+## /app/api/revalidate/route.ts
+
+```ts title=app/api/revalidate/route.ts
+import { revalidatePath, revalidateTag } from "next/cache"
+import type { NextRequest } from "next/server"
+
+async function handler(request: NextRequest) {
+  const searchParams = request.nextUrl.searchParams
+  const path = searchParams.get("path")
+  const tags = searchParams.get("tags")
+  const secret = searchParams.get("secret")
+
+  // Validate secret.
+  if (secret !== process.env.DRUPAL_REVALIDATE_SECRET) {
+    return new Response("Invalid secret.", { status: 401 })
+  }
+
+  // Either tags or path must be provided.
+  if (!path && !tags) {
+    return new Response("Missing path or tags.", { status: 400 })
+  }
+
+  try {
+    path && revalidatePath(path)
+    tags?.split(",").forEach((tag) => revalidateTag(tag))
+
+    return new Response("Revalidated.")
+  } catch (error) {
+    return new Response((error as Error).message, { status: 500 })
+  }
+}
+
+export { handler as GET, handler as POST }
+```

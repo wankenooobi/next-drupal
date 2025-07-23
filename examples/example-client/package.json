@@ -1,0 +1,31 @@
+{
+  "name": "example-client",
+  "version": "1.4.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev -p 3101",
+    "build": "next build",
+    "preview": "next build && next start -p 3101",
+    "lint": "next lint",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test:e2e": "start-server-and-test 'yarn preview' http://localhost:3101 cy:open",
+    "test:e2e:ci": "start-server-and-test 'yarn preview' http://localhost:3101 cy:run"
+  },
+  "dependencies": {
+    "@tailwindcss/typography": "^0.5.12",
+    "classnames": "^2.5.1",
+    "next": "^14.2.2",
+    "next-drupal": "^2.0.0-beta.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.19",
+    "eslint-config-next": "^14.2.2",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "typescript": "^5.4.5"
+  }
+}

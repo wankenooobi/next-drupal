@@ -1,0 +1,34 @@
+---
+title: Authentication
+excerpt: Support for Bearer, Basic and bring-your-own auth.
+weight: 4
+---
+
+```ts
+// Bearer token.
+export const drupal = new NextDrupal(process.env.NEXT_PUBLIC_DRUPAL_BASE_URL, {
+  auth: {
+    clientId: process.env.DRUPAL_CLIENT_ID,
+    clientSecret: process.env.DRUPAL_CLIENT_SECRET,
+  },
+})
+```
+
+```ts
+// Basic.
+export const drupal = new NextDrupal(process.env.NEXT_PUBLIC_DRUPAL_BASE_URL, {
+  auth: {
+    username: process.env.DRUPAL_USERNAME,
+    password: process.env.DRUPAL_PASSWORD,
+  },
+})
+```
+
+```ts
+// Bring your own.
+export const drupal = new NextDrupal(process.env.NEXT_PUBLIC_DRUPAL_BASE_URL, {
+  auth: () => {
+    // Do something and return an Authorization header.
+  },
+})
+```

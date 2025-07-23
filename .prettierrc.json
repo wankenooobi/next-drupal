@@ -1,0 +1,14 @@
+{
+  "semi": false,
+  "trailingComma": "es5",
+  "overrides": [
+    {
+      "files": "modules/**/*",
+      "options": {
+        "semi": true,
+        "singleQuote": true,
+        "trailingComma": "all"
+      }
+    }
+  ]
+}
